@@ -1,8 +1,8 @@
 # Poubelle intelligente — aperçu d’interface
 
-La page GitHub Pages est une démonstration interactive : le bouton de détection anime
-le couvercle et ajoute des événements fictifs. Elle ne pilote pas de capteur ni de
-servomoteur réel.
+La page GitHub Pages est une démonstration interactive : un stickman est représenté à
+5 cm du capteur; le bouton de détection anime le couvercle, joue un bip et ajoute des
+événements fictifs. Elle ne pilote pas de capteur ni de servomoteur réel.
 
 ## Important sur le firmware présent
 

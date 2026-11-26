@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Aperçu interactif de l’interface d’une poubelle intelligente à ouverture automatique."
+    />
+    <meta name="theme-color" content="#10251f" />
+    <title>Poubelle intelligente — aperçu de l’interface</title>
+    <style>
+      :root {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172923;
+        background: #f3f6f2;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --ink: #172923;
+        --muted: #718078;
+        --line: #e2e9e3;
+        --green: #238263;
+        --green-dark: #10251f;
+        --lime: #c8ed83;
+        --amber: #a56d25;
+      }
+
+      * { box-sizing: border-box; }
+      body { min-width: 320px; margin: 0; }
+      a { color: inherit; }
+      button { font: inherit; }
+      .shell { max-width: 1120px; margin: 0 auto; padding: 0 26px; }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+      .brand-mark {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 13px;
+        color: var(--lime);
+        background: var(--green-dark);
+      }
+      .brand-mark svg { width: 22px; height: 22px; }
+      .brand-name { display: block; font-size: 14px; font-weight: 780; letter-spacing: -.025em; }
+      .brand-caption { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .source-link {
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: border-color .2s, color .2s;
+      }
+      .source-link:hover { border-color: var(--green); color: var(--green); }
+
+      main { padding: 44px 0 56px; }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 22px;
+        margin-bottom: 24px;
+      }
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      h1 { margin: 0; font-size: clamp(32px, 5vw, 52px); letter-spacing: -.06em; line-height: 1.04; }
+      .intro { max-width: 600px; margin: 13px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .demo-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        align-self: center;
+        padding: 10px 13px;
+        border: 1px solid #e8d5ae;
+        border-radius: 999px;
+        color: #815d2b;
+        background: #fff8eb;
+        font-size: 11px;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+      .demo-badge::before { width: 7px; height: 7px; border-radius: 50%; background: #d6993e; content: ""; }
+
+      .notice {
+        display: flex;
+        align-items: start;
+        gap: 11px;
+        margin: 24px 0;
+        padding: 14px 16px;
+        border: 1px solid #dce8dd;
+        border-radius: 12px;
+        color: #456255;
+        background: #edf5ee;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .notice strong { color: #284c3b; }
+      .notice-icon {
+        display: grid;
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); gap: 17px; }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: #fff;
+        box-shadow: 0 8px 26px rgb(23 41 35 / 4%);
+      }
+      .panel { padding: 21px; }
+      .panel-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+      h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+      .panel-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+      .local-tag { padding: 6px 9px; border-radius: 999px; color: #5b7365; background: #eef4ef; font-size: 10px; font-weight: 700; }
+
+      .device-stage {
+        display: grid;
+        min-height: 302px;
+        margin-top: 16px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #edf1ec;
+        border-radius: 14px;
+        background:
+          radial-gradient(ellipse at 50% 86%, rgb(183 211 186 / 24%), transparent 48%),
+          linear-gradient(145deg, #f8faf7, #eef4ee);
+      }
+      .bin-wrap { position: relative; width: 190px; height: 230px; }
+      .bin-lid {
+        position: absolute;
+        z-index: 2;
+        top: 43px;
+        left: 36px;
+        width: 118px;
+        height: 19px;
+        border: 3px solid #204b3b;
+        border-radius: 7px 7px 4px 4px;
+        background: #38745b;
+        transform-origin: 12px 50%;
+        transition: transform .42s cubic-bezier(.2,.8,.2,1);
+      }
+      .bin-lid::after {
+        position: absolute;
+        top: -9px;
+        left: 47px;
+        width: 28px;
+        height: 6px;
+        border-radius: 4px 4px 0 0;
+        background: #204b3b;
+        content: "";
+      }
+      .bin-lid.open { transform: rotate(-37deg) translate(-4px, -12px); }
+      .bin-body {
+        position: absolute;
+        top: 61px;
+        left: 48px;
+        width: 94px;
+        height: 134px;
+        border: 3px solid #204b3b;
+        border-radius: 10px 10px 20px 20px;
+        background: linear-gradient(100deg, #34775b, #4a936d 50%, #286149);
+        clip-path: polygon(0 0, 100% 0, 89% 100%, 11% 100%);
+        transition: filter .3s;
+      }
+      .bin-body::before {
+        position: absolute;
+        top: 15px;
+        left: 44px;
+        width: 5px;
+        height: 96px;
+        border-radius: 4px;
+        background: rgb(255 255 255 / 27%);
+        content: "";
+      }
+      .bin-body::after {
+        position: absolute;
+        top: 4px;
+        left: 11px;
+        width: 65px;
+        height: 11px;
+        border-radius: 0 0 8px 8px;
+        background: #204b3b;
+        content: "";
+      }
+      .bin-label {
+        position: absolute;
+        top: 111px;
+        left: 63px;
+        z-index: 1;
+        color: #f1f8ef;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .08em;
+      }
+      .sensor {
+        position: absolute;
+        top: 19px;
+        left: 76px;
+        display: grid;
+        width: 36px;
+        height: 22px;
+        place-items: center;
+        border: 2px solid #c8d8ca;
+        border-radius: 7px;
+        background: #fff;
+        box-shadow: 0 4px 10px rgb(23 41 35 / 8%);
+      }
+      .sensor::after { width: 8px; height: 8px; border-radius: 50%; background: #a8b7aa; content: ""; transition: background .2s, box-shadow .2s; }
+      .sensor.detected::after { background: #e99e42; box-shadow: 0 0 0 5px rgb(233 158 66 / 16%); }
+      .sensor-wave { position: absolute; top: 5px; left: 85px; width: 18px; height: 10px; border: 1px solid #9db8a2; border-bottom: 0; border-radius: 18px 18px 0 0; }
+      .sensor-wave.second { top: -3px; left: 80px; width: 28px; height: 16px; opacity: .55; }
+      .stage-shadow { position: absolute; right: 12px; bottom: 17px; left: 12px; height: 18px; border-radius: 50%; background: rgb(21 55 38 / 10%); filter: blur(7px); }
+      .device-caption { position: absolute; right: 0; bottom: 0; left: 0; color: #688073; font-size: 10px; text-align: center; }
+
+      .status-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+        padding: 13px 14px;
+        border-radius: 12px;
+        background: #f5f8f4;
+      }
+      .status-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: #91a395; }
+      .status-dot.open { background: #e99e42; box-shadow: 0 0 0 4px rgb(233 158 66 / 14%); }
+      .status-copy { min-width: 0; flex: 1; }
+      .status-title { font-size: 12px; font-weight: 750; }
+      .status-caption { margin-top: 3px; color: var(--muted); font-size: 10px; }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 10px;
+        color: white;
+        background: var(--green);
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 750;
+        transition: background .2s, transform .2s, opacity .2s;
+      }
+      .button:hover:not(:disabled) { background: #17684d; transform: translateY(-1px); }
+      .button:focus-visible, .source-link:focus-visible { outline: 3px solid #9dd5b5; outline-offset: 3px; }
+      .button:disabled { cursor: wait; opacity: .65; }
+      .button.secondary { border: 1px solid var(--line); color: #4a5b51; background: #fff; }
+      .button.secondary:hover:not(:disabled) { border-color: #aac3b0; background: #f7faf6; }
+      .controls { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+
+      .right-column { display: grid; align-content: start; gap: 17px; }
+      .reading-list { display: grid; gap: 0; margin-top: 13px; }
+      .reading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid #edf1ec;
+      }
+      .reading:last-child { border-bottom: 0; }
+      .reading-label { color: var(--muted); font-size: 11px; }
+      .reading-value { font-size: 11px; font-weight: 750; text-align: right; }
+      .reading-value.demo { color: var(--amber); }
+      .steps { display: grid; gap: 15px; margin: 17px 0 0; padding: 0; list-style: none; }
+      .step { display: flex; align-items: start; gap: 11px; }
+      .step-number {
+        display: grid;
+        flex: 0 0 25px;
+        width: 25px;
+        height: 25px;
+        place-items: center;
+        border-radius: 8px;
+        color: var(--green);
+        background: #edf5ee;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .step strong { display: block; font-size: 11px; }
+      .step span:last-child { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+      .events { display: grid; gap: 0; margin-top: 9px; }
+      .event { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #edf1ec; }
+      .event:last-child { border-bottom: 0; }
+      .event-mark { display: grid; flex: 0 0 27px; width: 27px; height: 27px; place-items: center; border-radius: 9px; color: var(--green); background: #edf5ee; font-size: 13px; }
+      .event-mark.opened { color: var(--amber); background: #fff5e5; }
+      .event-copy { flex: 1; }
+      .event-name { font-size: 10px; font-weight: 700; }
+      .event-time { margin-top: 3px; color: var(--muted); font-size: 9px; }
+      .empty { padding: 13px 0; color: var(--muted); font-size: 10px; }
+
+      footer { padding: 0 0 27px; color: var(--muted); font-size: 10px; line-height: 1.7; text-align: center; }
+      footer a { color: var(--green); text-decoration: none; }
+
+      @media (max-width: 760px) {
+        .shell { padding: 0 18px; }
+        .hero { grid-template-columns: 1fr; }
+        .demo-badge { justify-self: start; }
+        .grid { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 480px) {
+        .topbar { min-height: 68px; }
+        main { padding-top: 31px; }
+        .panel { padding: 16px; }
+        .status-row { flex-wrap: wrap; }
+        .status-copy { flex-basis: calc(100% - 25px); }
+        .status-row .button { width: 100%; }
+        .controls .button { flex: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#" aria-label="Poubelle intelligente, aperçu">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8h14l-1 12H6L5 8Z"/><path d="M4 5h16M9 5V3h6v2M9 11v5m6-5v5"/>
+          </svg>
+        </span>
+        <span><span class="brand-name">Poubelle intelligente</span><span class="brand-caption">Prototype IoT · ouverture sans contact</span></span>
+      </a>
+      <a class="source-link" href="https://github.com/Shinoue-debug/Poubelle-Intelligente" target="_blank" rel="noopener noreferrer">Code source ↗</a>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Interface du prototype</p>
+          <h1 id="page-title">Un geste suffit. Le couvercle s’ouvre.</h1>
+          <p class="intro">Un aperçu du tableau de bord imaginé pour une poubelle à ouverture automatique par capteur. Teste le cycle d’ouverture ci-dessous.</p>
+        </div>
+        <span class="demo-badge">Simulation interactive</span>
+      </section>
+
+      <aside class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <span><strong>Mode démonstration :</strong> les commandes et états sont simulés dans cette page. Aucun capteur ni mécanisme réel n’y est connecté.</span>
+      </aside>
+
+      <div class="grid">
+        <section class="card panel" aria-labelledby="device-title">
+          <div class="panel-head">
+            <div><h2 id="device-title">Aperçu de la poubelle</h2><p class="panel-subtitle">Cycle d’ouverture sans contact</p></div>
+            <span class="local-tag">Prototype</span>
+          </div>
+
+          <div class="device-stage" role="img" aria-label="Illustration de la poubelle intelligente">
+            <div class="bin-wrap" aria-hidden="true">
+              <span class="sensor-wave second"></span><span class="sensor-wave"></span>
+              <span class="sensor" id="sensor-indicator"></span>
+              <span class="bin-lid" id="bin-lid"></span>
+              <span class="bin-body"></span>
+              <span class="bin-label">ECO</span>
+              <span class="stage-shadow"></span>
+              <span class="device-caption">Capteur de proximité · simulation</span>
+            </div>
+          </div>
+
+          <div class="status-row" aria-live="polite">
+            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+            <span class="status-copy">
+              <span class="status-title" id="lid-state">Couvercle fermé</span>
+              <span class="status-caption" id="sensor-state">En attente d’une détection simulée</span>
+            </span>
+            <button class="button" id="detect-button" type="button">⌁ <span>Simuler une détection</span></button>
+          </div>
+          <div class="controls">
+            <button class="button secondary" id="reset-button" type="button">Réinitialiser l’aperçu</button>
+          </div>
+        </section>
+
+        <div class="right-column">
+          <section class="card panel" aria-labelledby="status-title">
+            <div class="panel-head">
+              <div><h2 id="status-title">État du système</h2><p class="panel-subtitle">Valeurs de démonstration</p></div>
+            </div>
+            <div class="reading-list">
+              <div class="reading"><span class="reading-label">Mode</span><span class="reading-value demo">Aperçu simulé</span></div>
+              <div class="reading"><span class="reading-label">Détection de proximité</span><span class="reading-value" id="sensor-reading">En attente</span></div>
+              <div class="reading"><span class="reading-label">Couvercle</span><span class="reading-value" id="lid-reading">Fermé</span></div>
+              <div class="reading"><span class="reading-label">Connexion matérielle</span><span class="reading-value demo">Non connectée</span></div>
+            </div>
+          </section>
+
+          <section class="card panel" aria-labelledby="steps-title">
+            <div class="panel-head"><div><h2 id="steps-title">Cycle de démonstration</h2><p class="panel-subtitle">Fonctionnement représenté</p></div></div>
+            <ol class="steps">
+              <li class="step"><span class="step-number">1</span><span><strong>Détection</strong><span>Le capteur repère une présence à proximité.</span></span></li>
+              <li class="step"><span class="step-number">2</span><span><strong>Ouverture</strong><span>Le couvercle s’ouvre automatiquement.</span></span></li>
+              <li class="step"><span class="step-number">3</span><span><strong>Fermeture</strong><span>La simulation referme le couvercle après quelques secondes.</span></span></li>
+            </ol>
+          </section>
+
+          <section class="card panel" aria-labelledby="events-title">
+            <div class="panel-head"><div><h2 id="events-title">Journal de démonstration</h2><p class="panel-subtitle">Événements de cette session</p></div></div>
+            <div class="events" id="event-list" aria-live="polite">
+              <div class="empty" id="empty-events">Aucune détection simulée pour le moment.</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="shell">
+      Aperçu d’interface uniquement — les données sont simulées, aucune poubelle réelle n’est pilotée.
+      <br />
+      <a href="https://github.com/Shinoue-debug/Poubelle-Intelligente" target="_blank" rel="noopener noreferrer">Consulter le dépôt GitHub</a>
+    </footer>
+
+    <script>
+      const detectButton = document.querySelector('#detect-button');
+      const resetButton = document.querySelector('#reset-button');
+      const lid = document.querySelector('#bin-lid');
+      const sensor = document.querySelector('#sensor-indicator');
+      const statusDot = document.querySelector('#status-dot');
+      const lidState = document.querySelector('#lid-state');
+      const sensorState = document.querySelector('#sensor-state');
+      const sensorReading = document.querySelector('#sensor-reading');
+      const lidReading = document.querySelector('#lid-reading');
+      const eventList = document.querySelector('#event-list');
+      let closeTimer;
+
+      function addEvent(label, opened) {
+        document.querySelector('#empty-events')?.remove();
+        const event = document.createElement('div');
+        event.className = 'event';
+        const mark = document.createElement('span');
+        mark.className = `event-mark${opened ? ' opened' : ''}`;
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = opened ? '↗' : '✓';
+        const copy = document.createElement('span');
+        copy.className = 'event-copy';
+        const name = document.createElement('span');
+        name.className = 'event-name';
+        name.textContent = label;
+        const time = document.createElement('span');
+        time.className = 'event-time';
+        time.textContent = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+        copy.append(name, time);
+        event.append(mark, copy);
+        eventList.prepend(event);
+      }
+
+      function closeLid() {
+        lid.classList.remove('open');
+        sensor.classList.remove('detected');
+        statusDot.classList.remove('open');
+        lidState.textContent = 'Couvercle fermé';
+        sensorState.textContent = 'En attente d’une détection simulée';
+        sensorReading.textContent = 'En attente';
+        lidReading.textContent = 'Fermé';
+        detectButton.disabled = false;
+        addEvent('Fermeture simulée', false);
+      }
+
+      detectButton.addEventListener('click', () => {
+        window.clearTimeout(closeTimer);
+        lid.classList.add('open');
+        sensor.classList.add('detected');
+        statusDot.classList.add('open');
+        lidState.textContent = 'Couvercle ouvert';
+        sensorState.textContent = 'Présence détectée — simulation';
+        sensorReading.textContent = 'Présence détectée';
+        lidReading.textContent = 'Ouvert';
+        detectButton.disabled = true;
+        addEvent('Détection simulée — ouverture', true);
+        closeTimer = window.setTimeout(closeLid, 3000);
+      });
+
+      resetButton.addEventListener('click', () => {
+        window.clearTimeout(closeTimer);
+        lid.classList.remove('open');
+        sensor.classList.remove('detected');
+        statusDot.classList.remove('open');
+        lidState.textContent = 'Couvercle fermé';
+        sensorState.textContent = 'En attente d’une détection simulée';
+        sensorReading.textContent = 'En attente';
+        lidReading.textContent = 'Fermé';
+        detectButton.disabled = false;
+        eventList.replaceChildren();
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.id = 'empty-events';
+        empty.textContent = 'Aucune détection simulée pour le moment.';
+        eventList.append(empty);
+      });
+    </script>
+  </body>
+</html>
